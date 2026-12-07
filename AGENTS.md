@@ -26,9 +26,31 @@ Une pull request doit être une unité de code relisable par un humain.
 - **Structure AdonisJS** : utilise les générateurs `node ace make:*` (controller, model, migration, validator, test…) plutôt que de créer les fichiers à la main.
 - **Nommage métier en français** : les tables et modèles suivent le vocabulaire juridique du projet (`audiences`, `procedures`, `utilisateurs`…). Garde-le.
 - **Base de données** : ne modifie jamais une migration existante, crée-en une nouvelle. NocoDB tronque silencieusement les noms de colonnes trop longs (voir PR #309) : garde des noms de colonnes courts.
-- **Front** : vues Edge dans `resources/views`, composants réutilisables dans `resources/views/components`. Utilise les variables CSS `--relx-*` de `resources/css/colors.css` (issues du Figma MSDE) plutôt que des couleurs en dur. Les surcharges Bootstrap vont dans `resources/css/bs_override.css`. La page `/dev/design` présente le design system en local.
+- **Front** : vues Edge dans `resources/views`, composants réutilisables dans `resources/views/components`. Les règles de style sont dans la section suivante.
 - **Accessibilité** : textes alternatifs sur les images, libellés sur les champs de formulaire, contrastes suffisants.
 - Le formatage suit ESLint et Prettier, déjà configurés : ne les contourne pas.
+
+## Styles, typographie et icônes
+
+Le front repose sur **Bootstrap 5.3** (chargé par CDN dans `resources/views/partials/base_head.edge`), personnalisé par des tokens issus du Figma MSDE. AdonisJS ne fournit aucun style. La page `/dev/design` présente le design system en local : consulte-la avant de créer un style.
+
+**Couleurs**
+
+- Toutes les couleurs sont des variables CSS définies dans `resources/css/colors.css` (`--relx-*`, `--msde-*`). N'écris jamais de couleur en dur (hexadécimal, `rgb()`) dans le CSS ou dans un attribut `style`.
+- `resources/css/bs_override.css` branche ces tokens sur les variables de Bootstrap (`--bs-primary` → `--msde-green`…) et définit les classes utilitaires maison (`.text-bg-accent`, `.bg-beige`, `.text-purple`…). Utilise ces classes ou celles de Bootstrap avant d'écrire du CSS.
+- La palette contient déjà plusieurs verts quasi identiques. Réutilise un token existant. N'en crée pas de nouveau sans l'avoir proposé, et ne fusionne pas ceux qui existent sans qu'on te le demande.
+
+**Typographie**
+
+- Il n'y a pas d'échelle typographique propre au projet : les tailles et graisses viennent de Bootstrap (`h1` à `h6`, `fs-*`, `fw-*`). N'écris pas de `font-size` en dur ; si une taille manque, passe par les variables `--bs-*` dans `bs_override.css`.
+- Polices : Poppins (texte courant, police par défaut, fichiers dans `resources/fonts`) et Gelica (titres, police commerciale chargée depuis un service externe dans `resources/css/fonts.css`). N'ajoute aucune police et ne committe jamais de fichier Gelica.
+
+**Icônes**
+
+- Les icônes d'interface viennent de [Phosphor](https://phosphoricons.com) via `edge-iconify` (enregistrées dans `start/view.ts`). Dans une vue Edge : `@svg('ph:nom-de-l-icone', { width: 24, height: 24 })`, avec le nom tel qu'il apparaît sur le site de Phosphor (variantes `-fill`, `-bold`… comprises).
+- Une icône Phosphor prend la couleur du texte qui l'entoure (`currentColor`) : pour la changer, change la couleur du texte avec un token, pas l'icône.
+- N'ajoute pas d'autre bibliothèque d'icônes et n'importe pas de fichier SVG pour une icône que Phosphor propose déjà.
+- Les visuels de marque (`msde_icon.svg`, `cta_arrow.svg`…) et les illustrations sont des fichiers dans `resources/images`. Leur couleur est figée dans le fichier : une autre couleur demande une variante du fichier.
 
 ## Vérifier avant de proposer une PR
 
