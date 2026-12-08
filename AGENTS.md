@@ -1,7 +1,5 @@
 # Consignes pour les agents IA
 
-Ce fichier est lu par les assistants de code (Claude Code, Codex, Cursor, Copilot…) avant toute modification du projet. Il sert à ce que toutes les personnes qui contribuent avec une IA gardent la même hygiène, quel que soit leur niveau technique. Les humains peuvent le lire aussi : tout ce qui est écrit ici vaut pour eux.
-
 ## La stack
 
 Stack : [AdonisJS](https://docs.adonisjs.com/) (architecture MVC), vues [Edge](https://edgejs.dev/docs/introduction), ORM [Lucid](https://lucid.adonisjs.com/docs/introduction), validation VineJS, PostgreSQL. NocoDB sert d'interface d'administration des données et Metabase de tableaux de bord. Le `README.md` décrit l'installation locale.
@@ -54,13 +52,13 @@ Le front repose sur **Bootstrap 5.3** (chargé par CDN dans `resources/views/par
 
 ## Vérifier avant de proposer une PR
 
-La CI rejoue toutes les vérifications sur chaque PR, mais elle ne tourne qu'après le push et prend plusieurs minutes. Le but est que tu trouves et corriges les erreurs toi-même pendant la session, au lieu que la personne qui t'utilise doive aller les lire sur GitHub pour te les recopier.
+- **Vérifie les types** avec `npm run typecheck`.
+- **Lance le lint** avec `npm run lint` et `npx prettier --check .`.
+- **Lance les tests** avec `node ace test` (Docker démarré, `npx playwright install` exécuté une première fois). Si tu modifies un parcours couvert par `tests/browser/`, mets le test à jour.
+- **Vérifie le rendu dans un navigateur** pour tout changement visuel.
+- **Vérifie que la CI n'échoue pas** une fois la PR ouverte (`gh pr checks`), et corrige si besoin.
 
-- **Typecheck et lint** : déjà lancés par le hook git (Husky) à chaque commit. Si le commit est refusé, corrige l'erreur. Ne contourne jamais le hook avec `--no-verify`.
-- **Tests** : lance `node ace test` avant de proposer la PR et corrige ce qui échoue. Il faut Docker démarré, et `npx playwright install` exécuté une première fois pour les tests navigateur. Si tu modifies un parcours couvert par `tests/browser/`, mets le test à jour.
-- **Rendu** : pour un changement visuel, vérifie la page dans le navigateur. Les tests ne disent pas si c'est beau ni lisible.
-
-Si la CI échoue malgré tout, lis son rapport (`gh pr checks`) et corrige, plutôt que de demander à l'humain ce qui s'est passé.
+Ne contourne jamais le hook git (Husky) avec `--no-verify`.
 
 ## Fichiers générés
 
@@ -71,14 +69,8 @@ Si la CI échoue malgré tout, lis son rapport (`gh pr checks`) et corrige, plut
 - Ne pousse jamais directement sur `main` : passe par une branche et une pull request.
 - Messages de commit et titres de PR au format [Conventional Commits](https://www.conventionalcommits.org/fr/), en anglais, comme l'historique : `feat: …`, `fix: …`, `chore: …`, `docs: …`, avec une portée optionnelle (`feat(audience): …`).
 - Description de PR en français : ce qui change, pourquoi, comment le tester. Lie l'issue avec `Closes #numéro`.
-- Préviens les relecteurs sur le canal de l'équipe quand une PR est prête : les notifications GitHub ne sont pas toujours lues.
 
 ## Données et sécurité
 
 - Ne committe jamais le fichier `.env` ni aucun secret (tokens, mots de passe, clés).
-- N'importe pas de données de production en local et n'en mets jamais dans le code ou les tests. Les données locales viennent des seeders (`database/seeders`).
-- Demande avant toute commande destructrice : `node ace db:wipe`, `node ace migration:reset`, `docker compose down -v` (qui efface les volumes, donc la configuration de NocoDB et de Metabase).
-
-## Mise en production
-
-Merger une PR ne déploie rien. Une personne mainteneuse construit l'image Docker depuis `main` (workflow « Docker Image CI »), puis l'image est déployée manuellement. Un changement n'est donc visible en production qu'après ces deux étapes.
+- Demande avant toute commande destructrice : `node ace db:wipe`, `node ace migration:reset`, `docker compose down -v`.
