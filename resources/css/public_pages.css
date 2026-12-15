@@ -26,6 +26,10 @@
     background-color: var(--relx-custom-beige);
     border-bottom: 1px solid var(--relx-default-black);
   }
+
+  &.relx-full-bleed-top::before {
+    border-top: 1px solid var(--relx-default-black);
+  }
 }
 
 /* default body styles */
@@ -89,7 +93,7 @@ a {
   border-radius: 0;
   border-color: var(--relx-gray-900);
   font-weight: 500;
-  font-size: var(--bs-body-font-size);
+  font-size: var(--bs-btn-font-size);
   box-shadow: 0 4px var(--relx-custom-drop-shadow);
   --bs-btn-hover-border-color: var(--relx-default-black);
   color: var(--relx-cta-text);
@@ -133,11 +137,24 @@ a {
     font-size: 0.8rem;
     font-weight: 500;
     color: var(--msde-green);
+
+    &:hover {
+      text-decoration: underline;
+    }
   }
 }
 
 /* Figma template section named: "accroche" */
 .relx-section-accroche {
+  /* the full-width line starts inside the section border: move it down onto that border */
+  &.relx-full-bleed::before {
+    bottom: calc(-1 * var(--bs-border-width));
+  }
+
+  .relx-cta {
+    --bs-btn-font-size: 1.125rem;
+  }
+
   .relx-section-accroche-text {
     padding: 80px 16px 80px 16px;
 
