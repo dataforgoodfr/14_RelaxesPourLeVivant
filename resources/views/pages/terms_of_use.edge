@@ -7,23 +7,28 @@
     @include('partials/public_bootstrap')
   </head>
 
-  <body>
-    <header class="mx-0 mx-md-4 relx-bg-beige">
+  <body class="relx-page-container">
+    <header class="mx-0 mx-md-4 relx-bg-beige relx-full-bleed relx-full-bleed-top">
       <div class="row m-0 border border-bottom-0 border-dark d-none d-md-flex">
         <div class="col-12 d-flex justify-content-end gap-4 relx-header-links">
+          <a href="{{ content.about_us_url }}" target="_blank" rel="noopener noreferrer">
+            Qui sommes nous
+          </a>
+          <a href="mailto:{{ env.get('CONTACT_EMAIL') }}">Contactez nous</a>
           <a href="{{ content.msde_url }}" target="_blank" rel="noopener noreferrer">
             Le site msde
           </a>
-          <a href="mailto:{{ env.get('CONTACT_EMAIL') }}">Contactez nous</a>
         </div>
       </div>
-      @!navbar({ isBordered: true })
+      @!navbar({ isBordered: true, isAboutInTopBar: true })
     </header>
 
     <main class="mx-md-4">
       <h1 class="visually-hidden">Bienvenue sur {{ env.get('APP_NAME') }}</h1>
 
-      <section class="relx-bg-beige relx-default-section-first border border-dark border-top-0">
+      <section
+        class="relx-bg-beige relx-default-section-first relx-full-bleed border border-dark border-top-0"
+      >
         <div class="row m-0">
           <div class="col-12 d-flex flex-column align-items-center gap-3">
             <h2 class="relx-sticker-title my-2 d-flex flex-column align-items-center fs-1 mb-5">
@@ -41,11 +46,8 @@
       <section class="relx-bg-white border border-top-0 border-dark relx-default-section-text">
         <div class="row m-0">
           <div class="col-12 p-0 d-flex flex-column gap-4">
-            <h2 class="relx-sticker-title my-2 d-flex flex-column align-items-start">
-              <span class="relx-ro-1 py-2 px-3">Titre ligne 1</span>
-              <span class="relx-ro-4 py-2 px-3">Titre ligne 2</span>
-            </h2>
-            <p class="m-0 relx-serif-text">À rédiger</p>
+            <h2 class="m-0 fs-4 fw-bold">Titre ligne 1 – Titre ligne 2</h2>
+            <p class="m-0 fs-6 fw-medium">À rédiger</p>
           </div>
         </div>
       </section>
