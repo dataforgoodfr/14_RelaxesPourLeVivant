@@ -11,7 +11,7 @@
   overflow-x: clip;
 }
 
-/* extends the beige background and the bottom border of an element to the full width of the window */
+/* extends the background (inherited from the element) and the bottom border of an element to the full width of the window */
 .relx-full-bleed {
   position: relative;
 
@@ -23,8 +23,13 @@
     width: 100vw;
     transform: translateX(-50%);
     z-index: -1;
-    background-color: var(--relx-custom-beige);
+    background-color: inherit;
     border-bottom: 1px solid var(--relx-default-black);
+  }
+
+  /* the line starts inside the element's own border: move it down onto that border */
+  &.border::before {
+    bottom: calc(-1 * var(--bs-border-width));
   }
 
   &.relx-full-bleed-top::before {
@@ -173,11 +178,6 @@ a {
 
 /* Figma template section named: "accroche" */
 .relx-section-accroche {
-  /* the full-width line starts inside the section border: move it down onto that border */
-  &.relx-full-bleed::before {
-    bottom: calc(-1 * var(--bs-border-width));
-  }
-
   .relx-section-accroche-text {
     padding: 80px 16px 80px 16px;
 
@@ -385,7 +385,11 @@ footer {
 
   a {
     color: var(--relx-default-black);
-    text-decoration: underline;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
   }
 
   @media (min-width: 768px) {
@@ -409,6 +413,19 @@ footer {
 
   @media (max-width: 992px) {
     padding: 40px 16px;
+  }
+}
+
+/*
+  page contribution - hero
+*/
+.relx-contribution-section-hero {
+  p {
+    line-height: calc(40 / 32);
+  }
+
+  .relx-sticker-title span {
+    padding: 14px 22px;
   }
 }
 
