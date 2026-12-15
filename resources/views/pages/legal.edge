@@ -7,23 +7,28 @@
     @include('partials/public_bootstrap')
   </head>
 
-  <body>
-    <header class="mx-0 mx-md-4 relx-bg-beige">
+  <body class="relx-page-container">
+    <header class="mx-0 mx-md-4 relx-bg-beige relx-full-bleed relx-full-bleed-top">
       <div class="row m-0 border border-bottom-0 border-dark d-none d-md-flex">
         <div class="col-12 d-flex justify-content-end gap-4 relx-header-links">
+          <a href="{{ content.about_us_url }}" target="_blank" rel="noopener noreferrer">
+            Qui sommes nous
+          </a>
+          <a href="mailto:{{ env.get('CONTACT_EMAIL') }}">Contactez nous</a>
           <a href="{{ content.msde_url }}" target="_blank" rel="noopener noreferrer">
             Le site msde
           </a>
-          <a href="mailto:{{ env.get('CONTACT_EMAIL') }}">Contactez nous</a>
         </div>
       </div>
-      @!navbar({ isBordered: true })
+      @!navbar({ isBordered: true, isAboutInTopBar: true })
     </header>
 
     <main class="mx-md-4">
       <h1 class="visually-hidden">Bienvenue sur {{ env.get('APP_NAME') }}</h1>
 
-      <section class="relx-bg-beige relx-default-section-first border border-dark border-top-0">
+      <section
+        class="relx-bg-beige relx-default-section-first relx-full-bleed border border-dark border-top-0"
+      >
         <div class="row m-0">
           <div class="col-12 d-flex flex-column align-items-center gap-3">
             <h2 class="relx-sticker-title my-2 d-flex flex-column align-items-center fs-1 mb-5">
@@ -41,43 +46,22 @@
       <section class="relx-bg-white border border-top-0 border-dark relx-default-section-text">
         <div class="row m-0">
           <div class="col-12 p-0 d-flex flex-column gap-4">
-            <h2 class="relx-sticker-title my-2 d-flex flex-column align-items-start">
-              <span class="relx-ro-1 py-2 px-3">Article 1</span>
-              <span class="relx-ro-4 py-2 px-3">Éditeur du site</span>
-            </h2>
-            <p class="m-0 relx-serif-text">
+            <h2 class="m-0 fs-4 fw-bold">Article 1 – Éditeur du site</h2>
+            <p class="m-0 fs-6 fw-medium">
               Le site Relaxes pour le vivant est édité par l'association MOUVEMENT DE SOUTIEN AUX DEFENSEUR·ES DE L'ENVIRONNEMENT (association loi 1901, fondée en décembre 2024), dont le siège social est situé au : 32 RUE D'AUMALE, 60500 CHANTILLY SIREN : 990 004 897 Directeur•ice de la publication : XXXX, en qualité de XXXX.
             </p>
-            <h2 class="relx-sticker-title my-2 d-flex flex-column align-items-start">
-              <span class="relx-ro-1 py-2 px-3">Article 2</span>
-              <span class="relx-ro-4 py-2 px-3">Hébergeur</span>
-            </h2>
-            <p class="m-0 relx-serif-text">À rédiger</p>
-            <h2 class="relx-sticker-title my-2 d-flex flex-column align-items-start">
-              <span class="relx-ro-1 py-2 px-3">Article 3</span>
-              <span class="relx-ro-4 py-2 px-3">Propriété intellectuelle</span>
-            </h2>
-            <p class="m-0 relx-serif-text">À rédiger</p>
-            <h2 class="relx-sticker-title my-2 d-flex flex-column align-items-start">
-              <span class="relx-ro-1 py-2 px-3">Article 4</span>
-              <span class="relx-ro-4 py-2 px-3">Données personnelles</span>
-            </h2>
-            <p class="m-0 relx-serif-text">À rédiger</p>
-            <h2 class="relx-sticker-title my-2 d-flex flex-column align-items-start">
-              <span class="relx-ro-1 py-2 px-3">Article 5</span>
-              <span class="relx-ro-4 py-2 px-3">Limitation de responsabilité</span>
-            </h2>
-            <p class="m-0 relx-serif-text">À rédiger</p>
-            <h2 class="relx-sticker-title my-2 d-flex flex-column align-items-start">
-              <span class="relx-ro-1 py-2 px-3">Article 6</span>
-              <span class="relx-ro-4 py-2 px-3">Liens externes</span>
-            </h2>
-            <p class="m-0 relx-serif-text">À rédiger</p>
-            <h2 class="relx-sticker-title my-2 d-flex flex-column align-items-start">
-              <span class="relx-ro-1 py-2 px-3">Article 7</span>
-              <span class="relx-ro-4 py-2 px-3">Modification des mentions légales</span>
-            </h2>
-            <p class="m-0 relx-serif-text">À rédiger</p>
+            <h2 class="m-0 fs-4 fw-bold">Article 2 – Hébergeur</h2>
+            <p class="m-0 fs-6 fw-medium">À rédiger</p>
+            <h2 class="m-0 fs-4 fw-bold">Article 3 – Propriété intellectuelle</h2>
+            <p class="m-0 fs-6 fw-medium">À rédiger</p>
+            <h2 class="m-0 fs-4 fw-bold">Article 4 – Données personnelles</h2>
+            <p class="m-0 fs-6 fw-medium">À rédiger</p>
+            <h2 class="m-0 fs-4 fw-bold">Article 5 – Limitation de responsabilité</h2>
+            <p class="m-0 fs-6 fw-medium">À rédiger</p>
+            <h2 class="m-0 fs-4 fw-bold">Article 6 – Liens externes</h2>
+            <p class="m-0 fs-6 fw-medium">À rédiger</p>
+            <h2 class="m-0 fs-4 fw-bold">Article 7 – Modification des mentions légales</h2>
+            <p class="m-0 fs-6 fw-medium">À rédiger</p>
           </div>
         </div>
       </section>
