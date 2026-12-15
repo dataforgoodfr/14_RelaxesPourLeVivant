@@ -237,8 +237,9 @@ a {
 }
 
 /* Figma template section named: "Pourquoi" */
+/* mobile bottom padding: the space under the last caption matches the space under "Que contient" */
 .relx-section-pourquoi {
-  padding: 56px 16px 80px 16px;
+  padding: 56px 16px 160px 16px;
 
   .relx-section-pourquoi-text {
     max-width: 500px;
