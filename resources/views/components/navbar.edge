@@ -1,12 +1,11 @@
 @eval(await auth.check())
 {{-- Provide navbarTheme variable before including the navbar partial for customization --}}
-{{-- isBordered: full black border, for pages with the top links bar above the navbar --}}
 {{-- isAboutInTopBar: hide "Qui sommes nous" from md screens, when the page shows it in the top links bar --}}
 @let(navbarThemeClass = navbarTheme === 'dark' ? 'bg-accent' : '')
 @let(navbarBrandFileName = navbarTheme === 'dark' ? 'msde_brand_dark.svg' : 'msde_brand.svg')
 
 <nav
-  class="navbar navbar-expand-lg {{ navbarThemeClass }} py-0 {{ isWelcomePage || isBordered ? 'border border-dark' : '' }}"
+  class="navbar navbar-expand-lg {{ navbarThemeClass }} py-0 {{ auth.user ? '' : 'border border-dark' }}"
   data-bs-theme="{{ navbarTheme ?? 'light' }}"
 >
   <a class="navbar-brand gelica-display relx-navbar-logo ms-5" href="/">
