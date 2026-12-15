@@ -289,12 +289,18 @@ a {
     max-width: 760px;
   }
 
+  .relx-sticker-title span {
+    padding: 14px 22px;
+  }
+
   .relx-section-acces-lead {
     max-width: 500px;
+    line-height: calc(40 / 32);
   }
 
   .relx-section-acces-intro {
     max-width: 600px;
+    line-height: calc(40 / 32);
   }
 
   .relx-section-acces-question {
