@@ -1,21 +1,22 @@
 @eval(await auth.check())
-{{-- Provide navbarTheme variable before including the navbar partial for customization --}}
-@let(navbarThemeClass = navbarTheme === 'dark' ? 'bg-accent' : '')
+{{-- navbarTheme: 'light' (default), 'cream' (pages with a cream hero, like welcome) or 'dark' --}}
+@let(navbarThemeClass = { dark: 'bg-accent', cream: 'relx-navbar-cream' }[navbarTheme] ?? '')
 @let(navbarBrandFileName = navbarTheme === 'dark' ? 'msde_brand_dark.svg' : 'msde_brand.svg')
+{{-- currentPath: replaces the page URL to pick the active menu button (design system previews) --}}
+@let(path = currentPath ?? request.url())
 
 <nav
   class="navbar navbar-expand-lg {{ navbarThemeClass }} py-0 {{ isWelcomePage ? 'border border-dark' : '' }}"
-  data-bs-theme="{{ navbarTheme ?? 'light' }}"
+  data-bs-theme="{{ navbarTheme === 'dark' ? 'dark' : 'light' }}"
 >
-  <a class="navbar-brand gelica-display relx-navbar-logo ms-5" href="/">
+  <a class="navbar-brand gelica-display relx-navbar-logo ms-3 ms-lg-5" href="/">
     <img
       src="{{ asset(`resources/images/${navbarBrandFileName}`) }}"
       alt="Relaxes pour le vivant"
-      style="height:36px"
     />
   </a>
   <button
-    class="navbar-toggler border-0 shadow-none"
+    class="navbar-toggler relx-navbar-toggler border-0 shadow-none me-2 collapsed"
     type="button"
     data-bs-toggle="collapse"
     data-bs-target="#mainNavbar"
@@ -23,50 +24,49 @@
     aria-expanded="false"
     aria-label="Afficher/masquer la navigation"
   >
-    <span class="navbar-toggler-icon"></span>
+    @svg('ph:list', { width: 32, height: 32, class: 'relx-navbar-toggler-open' })
+    @svg('ph:x', { width: 32, height: 32, class: 'relx-navbar-toggler-close' })
   </button>
   <div class="collapse navbar-collapse d-lg-flex flex-column flex-lg-row" id="mainNavbar">
-    <ul class="navbar-nav gap-4 relx-navbar-account order-4 p-3 p-lg-3">
+    {{-- Desktop menu: only from lg screens --}}
+    <ul class="navbar-nav relx-navbar-account order-4 d-none d-lg-flex">
       @if(auth.user)
-        {{-- burger menu behaviour on large screens deactivated for demo day --}}
-        <!--Mobile Authenticated User menu : only visible on screens smaller than lg, when the main burger menu is visible-->
-        <li class="nav-item d-flex align-items-center d-lg-none">
-          @menuLink({ route: urlFor('auth.change_password'), class: 'nav-link p-0' })
-            Changer de mot de passe
-          @end
-        </li>
-        <li class="nav-item d-lg-none">
-          <form action="/logout" method="POST">
-            {{ csrfField() }}
-            <button class="nav-link" type="submit">Déconnexion</button>
-          </form>
-        </li>
-        {{-- burger menu behaviour on large screens deactivated for demo day --}}
-        <!--Desktop User Burger menu : only visible on lg+ screens, when the main burger menu is hidden-->
-        <li class="nav-item d-none d-lg-block">
+        <li class="nav-item">
           <div class="dropdown">
             <button
-              class="btn border-0 shadow-none p-0"
+              class="btn border-0 shadow-none p-0 relx-navbar-toggler"
               type="button"
               data-bs-toggle="dropdown"
               aria-expanded="false"
               aria-label="Menu utilisateur"
             >
-              <span class="navbar-toggler-icon"></span>
+              @svg('ph:list', {
+                width: 28,
+                height: 28,
+                class: 'relx-navbar-toggler-open',
+              })
+              @svg('ph:x', { width: 28, height: 28, class: 'relx-navbar-toggler-close' })
             </button>
-            <ul class="dropdown-menu dropdown-menu-end">
+            <ul class="dropdown-menu dropdown-menu-end p-0 relx-navbar-user-menu">
               <li>
                 @menuLink({
                   route: urlFor('auth.change_password'),
-                  class: 'dropdown-item',
+                  class: 'relx-navbar-user-action',
                 })
-                  Changer de mot de passe
+                  @svg('ph:key', { width: 24, height: 24 })
+                  <span class="d-flex flex-column">
+                    <span>Changer de</span>
+                    <span>mot de passe</span>
+                  </span>
                 @end
               </li>
               <li>
-                <form action="/logout" method="POST">
+                <form action="/logout" method="POST" class="h-100">
                   {{ csrfField() }}
-                  <button type="submit" class="dropdown-item">Déconnexion</button>
+                  <button type="submit" class="relx-navbar-user-action">
+                    @svg('ph:sign-out', { width: 24, height: 24 })
+                    <span>Déconnexion</span>
+                  </button>
                 </form>
               </li>
             </ul>
@@ -79,15 +79,18 @@
           @end
         </li>
         <li class="nav-item">
-          @menuLink({ route: '/sign-up', class: 'nav-link p-0' })
+          @menuLink({
+            route: '/sign-up',
+            class: 'nav-link p-0 d-flex align-items-center gap-2',
+          })
             Demander un accès
-            {{ svg('ph:arrow-up-right') }}
+            @svg('ph:arrow-up-right', { width: 20, height: 20 })
           @end
         </li>
       @end
     </ul>
     @if(!auth.user)
-      <ul class="navbar-nav me-auto gap-2 relx-navbar-about order-lg-1 p-3 pt-0 pt-lg-3">
+      <ul class="navbar-nav me-auto gap-2 relx-navbar-about order-lg-1 p-lg-3 d-none d-lg-flex">
         <li class="nav-item">
           @menuLink({
             route: content.about_us_url,
@@ -100,11 +103,16 @@
       </ul>
     @end
     @if(auth.user)
-      <ul class="navbar-nav gap-2 mx-auto relx-navbar-app order-lg-2">
+      <ul class="navbar-nav me-auto ms-lg-3 relx-navbar-app order-lg-2 d-none d-lg-flex">
+        <li class="nav-item {{ path.startsWith('/audiences') ? 'active' : '' }}">
+          @menuLink({ route: urlFor('audiences.search'), class: 'nav-link p-0' })
+            Rechercher une audience
+          @end
+        </li>
         @if(navbar?.analyses?.length > 0)
-          <li class="nav-item dropdown p-4 p-lg-3">
+          <li class="nav-item dropdown {{ path.startsWith('/analyses') ? 'active' : '' }}">
             <a
-              class="nav-link p-0 dropdown-toggle {{ request.url().startsWith('/analyses') ? 'active' : '' }}"
+              class="nav-link p-0 dropdown-toggle"
               href="#"
               role="button"
               data-bs-toggle="dropdown"
@@ -126,44 +134,138 @@
             </ul>
           </li>
         @end
-
-        <li class="nav-item p-4 pt-0 p-lg-3">
-          @menuLink({ route: urlFor('audiences.search'), class: 'nav-link p-0' })
-            Rechercher une audience
-          @end
-        </li>
       </ul>
     @end
 
-    <ul class="navbar-nav gap-2 relx-navbar-contribute order-lg-3 p-3 pt-0 p-lg-2 px-lg-4">
+    <ul class="navbar-nav gap-2 relx-navbar-contribute order-lg-3 p-lg-2 px-lg-4 d-none d-lg-flex">
       <li class="nav-item">
         @menuLink({ route: 'contribution', class: 'nav-link p-0' })
           Contribuer
         @end
       </li>
     </ul>
-    <ul class="navbar-nav gap-2 relx-navbar-external p-3 pt-0 gap-4">
-      <li class="nav-item d-md-none">
-        @menuLink({ route: 'mailto:' + env.get('CONTACT_EMAIL'), class: 'nav-link p-0' })
-          Contactez-nous
-        @end
-      </li>
-      <li class="nav-item d-md-none">
-        @menuLink({ route: content.msde_url, isExternal: true, class: 'nav-link p-0' })
-          Le site MSDE
-        @end
-      </li>
-      <li class="nav-item d-md-none"><span class="nav-link pe-none">2026 ©MSDE</span></li>
-      <li class="nav-item d-md-none">
-        @menuLink({ route: 'terms-of-use', class: 'nav-link p-0' })
-          Conditions d'utilisation
-        @end
-      </li>
-      <li class="nav-item d-md-none">
-        @menuLink({ route: 'legal', class: 'nav-link p-0' })
-          Mentions légales
-        @end
-      </li>
-    </ul>
+    {{-- Mobile menu: below lg screens, opened by the burger button --}}
+    <div
+      class="relx-navbar-mobile d-lg-none w-100 px-3 {{ auth.user ? 'relx-navbar-mobile-member' : '' }}"
+    >
+      @if(auth.user)
+        <ul class="list-unstyled d-flex flex-column relx-navbar-mobile-main">
+          <li>
+            @menuLink({
+              route: urlFor('audiences.search'),
+              class: 'relx-navbar-mobile-link fs-5',
+            })
+              Rechercher une audience
+            @end
+          </li>
+          @if(navbar?.analyses?.length > 0)
+            <li>
+              <span class="relx-navbar-mobile-link fs-5">Analyses :</span>
+              <ul class="list-unstyled d-flex flex-column relx-navbar-mobile-analyses">
+                @each(analyse in navbar.analyses)
+                  <li>
+                    @menuLink({
+                      route: urlFor('analyses.show', { id: analyse.id }),
+                      class: 'relx-navbar-mobile-link fs-6 fw-bold',
+                    })
+                      {{ analyse.titre }}
+                    @end
+                  </li>
+                @end
+              </ul>
+            </li>
+          @end
+        </ul>
+        <a
+          href="{{ content.support_us_url }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn relx-navbar-mobile-cta relx-navbar-mobile-cta-white fs-6"
+        >
+          <span>Soutenez nous !</span>
+          <img src="{{ asset('resources/images/cta_arrow.svg') }}" alt="" aria-hidden="true" />
+        </a>
+        <ul class="list-unstyled d-flex flex-column relx-navbar-mobile-secondary">
+          <li>
+            @menuLink({
+              route: urlFor('auth.change_password'),
+              class: 'relx-navbar-mobile-small-link',
+            })
+              Changer de mot de passe
+            @end
+          </li>
+          <li>
+            <form action="/logout" method="POST">
+              {{ csrfField() }}
+              <button
+                type="submit"
+                class="relx-navbar-mobile-small-link border-0 bg-transparent p-0"
+              >
+                Déconnexion
+              </button>
+            </form>
+          </li>
+        </ul>
+      @else
+        <a href="/sign-up" class="btn relx-navbar-mobile-cta relx-navbar-mobile-cta-yellow fs-5">
+          <span>Demander un accès</span>
+          <img src="{{ asset('resources/images/cta_arrow.svg') }}" alt="" aria-hidden="true" />
+        </a>
+        <ul class="list-unstyled d-flex flex-column relx-navbar-mobile-main">
+          <li>
+            @menuLink({ route: '/sign-in', class: 'relx-navbar-mobile-link fs-5' })
+              Se connecter
+            @end
+          </li>
+          <li>
+            @menuLink({ route: 'contribution', class: 'relx-navbar-mobile-link fs-5' })
+              Contribuer
+            @end
+          </li>
+          <li>
+            @menuLink({
+              route: 'mailto:' + env.get('CONTACT_EMAIL'),
+              class: 'relx-navbar-mobile-link fs-5',
+            })
+              Contactez nous
+            @end
+          </li>
+        </ul>
+        <ul class="list-unstyled d-flex flex-column relx-navbar-mobile-secondary">
+          <li>
+            @menuLink({
+              route: content.msde_url,
+              isExternal: true,
+              class: 'relx-navbar-mobile-small-link',
+            })
+              Aller sur msde-association.org
+            @end
+          </li>
+          <li>
+            @menuLink({
+              route: content.about_us_url,
+              isExternal: true,
+              class: 'relx-navbar-mobile-small-link',
+            })
+              Qui sommes nous ?
+            @end
+          </li>
+        </ul>
+      @end
+
+      <ul class="list-unstyled d-flex flex-column relx-navbar-mobile-secondary">
+        <li>
+          @menuLink({ route: 'terms-of-use', class: 'relx-navbar-mobile-small-link' })
+            Conditions d'utilisation
+          @end
+        </li>
+        <li>
+          @menuLink({ route: 'legal', class: 'relx-navbar-mobile-small-link' })
+            Mentions légales
+          @end
+        </li>
+        <li class="relx-navbar-mobile-small-link {{ auth.user ? 'fw-bold' : '' }}">2026 ©MSDE</li>
+      </ul>
+    </div>
   </div>
 </nav>

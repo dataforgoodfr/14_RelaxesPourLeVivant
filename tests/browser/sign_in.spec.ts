@@ -67,10 +67,7 @@ test
 
       await page.getByLabel('Menu utilisateur').click()
 
-      await page
-        .locator('form[action="/logout"]')
-        .locator('button.dropdown-item[type=submit]')
-        .click()
+      await page.getByRole('button', { name: 'Déconnexion' }).click()
 
       await page.assertPath('/sign-in')
     })
