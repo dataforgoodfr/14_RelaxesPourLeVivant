@@ -108,6 +108,29 @@ a {
   --bs-btn-font-size: 1.125rem;
 }
 
+.relx-cta-white {
+  color: var(--relx-green-dark);
+
+  .relx-cta-arrow-hover {
+    display: none;
+  }
+
+  &:hover,
+  &:focus-visible,
+  &:active {
+    background-color: var(--msde-green);
+    color: var(--relx-default-white);
+
+    .relx-cta-arrow {
+      display: none;
+    }
+
+    .relx-cta-arrow-hover {
+      display: block;
+    }
+  }
+}
+
 .relx-sticker-title {
   font-size: clamp(1.125rem, 0.73rem + 1.63vw, 2rem);
 
@@ -221,6 +244,10 @@ a {
     max-width: 500px;
   }
 
+  .relx-screenshot figcaption span {
+    background-color: var(--relx-green-700);
+  }
+
   @media (min-width: 992px) {
     padding: 80px 0 120px 0;
 
@@ -260,6 +287,14 @@ a {
 
   p {
     max-width: 760px;
+  }
+
+  .relx-section-acces-lead {
+    max-width: 500px;
+  }
+
+  .relx-section-acces-intro {
+    max-width: 600px;
   }
 
   .relx-section-acces-question {
@@ -324,30 +359,8 @@ a {
     max-width: 520px;
   }
 
-  a.relx-contribution,
-  .relx-cta {
+  a.relx-contribution {
     color: var(--relx-green-dark);
-  }
-
-  .relx-cta {
-    .relx-cta-arrow-hover {
-      display: none;
-    }
-
-    &:hover,
-    &:focus-visible,
-    &:active {
-      background-color: var(--msde-green);
-      color: var(--relx-default-white);
-
-      .relx-cta-arrow {
-        display: none;
-      }
-
-      .relx-cta-arrow-hover {
-        display: block;
-      }
-    }
   }
 
   @media (min-width: 768px) {
