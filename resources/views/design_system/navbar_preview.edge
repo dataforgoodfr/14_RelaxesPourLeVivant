@@ -1,0 +1,21 @@
+{{-- One navbar variant alone, opened from /dev/design at mobile width. Query string: ?variant=<key>&open=1 --}}
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Navigation - {{ env.get('APP_NAME') }}</title>
+    @include('partials/bootstrap')
+  </head>
+  <body class="bg-white">
+    @!navbar((navbarVariants[request.qs().variant] ?? navbarVariants.visitor).props)
+    @if(request.qs().open)
+      <script>
+        document.getElementById('mainNavbar').classList.add('show');
+        const toggler = document.querySelector('.navbar-toggler');
+        toggler.classList.remove('collapsed');
+        toggler.setAttribute('aria-expanded', 'true');
+      </script>
+    @end
+  </body>
+</html>

@@ -99,6 +99,41 @@
           @!passwordInput()
         </div>
       </div>
+
+      <div class="row">
+        <h2 class="gelica">Navigation</h2>
+        @each(variant in navbarVariants)
+          <div class="col-12 mb-4">
+            <p class="fw-medium mb-2">{{ variant.label }}</p>
+            <div class="bg-white">
+              @!navbar(variant.props)
+            </div>
+          </div>
+        @end
+
+        <h3 class="fs-5">Mobile</h3>
+        <p>Chaque lien ouvre le menu seul dans une fenêtre de 375px de large.</p>
+        <ul class="list-unstyled vstack gap-2">
+          @each((variant, key) in navbarVariants)
+            <li class="d-flex gap-3">
+              <span class="fw-medium">{{ variant.label }}</span>
+              @each(state in
+              [
+                { label: 'menu fermé', query: '' },
+                { label: 'menu ouvert', query: '&open=1' },
+              ])
+                <a
+                  href="/dev/design/navbar?variant={{ key }}{{ state.query }}"
+                  target="_blank"
+                  onclick="window.open(this.href, '_blank', 'width=375,height=700'); return false"
+                >
+                  {{ state.label }}
+                </a>
+              @end
+            </li>
+          @end
+        </ul>
+      </div>
     </div>
   </body>
 </html>
