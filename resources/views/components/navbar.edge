@@ -1,6 +1,7 @@
 @eval(await auth.check())
 {{-- Provide navbarTheme variable before including the navbar partial for customization --}}
 {{-- isBordered: full black border, for pages with the top links bar above the navbar --}}
+{{-- isAboutInTopBar: hide "Qui sommes nous" from md screens, when the page shows it in the top links bar --}}
 @let(navbarThemeClass = navbarTheme === 'dark' ? 'bg-accent' : '')
 @let(navbarBrandFileName = navbarTheme === 'dark' ? 'msde_brand_dark.svg' : 'msde_brand.svg')
 
@@ -93,7 +94,7 @@
     @if(!auth.user)
       {{-- On the welcome page, "Qui sommes nous" is in the top links bar from md screens --}}
       <ul
-        class="navbar-nav me-auto gap-2 relx-navbar-about order-lg-1 p-3 pt-0 pt-lg-3 {{ isWelcomePage ? 'd-md-none' : '' }}"
+        class="navbar-nav me-auto gap-2 relx-navbar-about order-lg-1 p-3 pt-0 pt-lg-3 {{ isWelcomePage || isAboutInTopBar ? 'd-md-none' : '' }}"
       >
         <li class="nav-item">
           @menuLink({
