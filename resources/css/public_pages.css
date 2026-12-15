@@ -8,6 +8,24 @@
 .relx-page-container {
   max-width: calc(1400px + 2 * 1.5rem);
   margin-inline: auto;
+  overflow-x: clip;
+}
+
+/* extends the beige background and the bottom border of an element to the full width of the window */
+.relx-full-bleed {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    z-index: -1;
+    background-color: var(--relx-custom-beige);
+    border-bottom: 1px solid var(--relx-default-black);
+  }
 }
 
 /* default body styles */
@@ -125,6 +143,7 @@ a {
 
     & > p {
       color: var(--relx-green-dark);
+      max-width: 500px;
     }
 
     & > .relx-text-display-light {

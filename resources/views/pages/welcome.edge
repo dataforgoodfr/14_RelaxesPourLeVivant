@@ -8,7 +8,7 @@
   </head>
 
   <body class="relx-page-container">
-    <header class="mx-0 mx-md-4 relx-bg-beige">
+    <header class="mx-0 mx-md-4 relx-bg-beige relx-full-bleed">
       <div class="row m-0 border border-bottom-0 border-dark d-none d-md-flex">
         <div class="col-12 d-flex justify-content-end gap-4 relx-header-links">
           <a href="{{ content.about_us_url }}" target="_blank" rel="noopener noreferrer">
@@ -26,7 +26,9 @@
     <main class="mx-md-4">
       <h1 class="visually-hidden">Bienvenue sur {{ env.get('APP_NAME') }}</h1>
       {{-- Figma template section named: "accroche" --}}
-      <section class="relx-bg-beige border border-top-0 border-dark relx-section-accroche">
+      <section
+        class="relx-bg-beige border border-top-0 border-dark relx-section-accroche relx-full-bleed"
+      >
         <h2 class="visually-hidden">Comment accéder à la plateforme ?</h2>
         <div class="container-fluid p-0">
           <div class="row m-0">
@@ -46,7 +48,7 @@
                 >
                   <p class="m-0 text-nowrap">Demander un accès</p>
                   <img
-                    src="{{ asset('resources/images/cta_arrow.svg') }}"
+                    src="{{ asset('resources/images/cta_arrow_bold.svg') }}"
                     alt=""
                     aria-hidden="true"
                   />
