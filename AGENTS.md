@@ -27,10 +27,16 @@ Une pull request doit être une unité de code relisable par un humain.
 - **Front** : vues Edge dans `resources/views`, composants réutilisables dans `resources/views/components`. Les règles de style sont dans la section suivante.
 - **Accessibilité** : textes alternatifs sur les images, libellés sur les champs de formulaire, contrastes suffisants.
 - Le formatage suit ESLint et Prettier, déjà configurés : ne les contourne pas.
+- Dans une vue Edge, mets dans un `<span>` le texte placé à côté d'une image, d'une icône `@svg` ou d'un `<br />` dans un même lien ou bouton : sinon le plugin Prettier pour Edge insère des lignes vides dans le texte. Relance `prettier --write` jusqu'à ce que `--check` passe, il faut parfois deux passages.
 
 ## Styles, typographie et icônes
 
-Le front repose sur **Bootstrap 5.3** (chargé par CDN dans `resources/views/partials/base_head.edge`), personnalisé par des tokens issus du Figma MSDE. AdonisJS ne fournit aucun style. La page `/dev/design` présente le design system en local : consulte-la avant de créer un style.
+Le front repose sur **Bootstrap 5.3** (chargé par CDN dans `resources/views/partials/base_head.edge`), personnalisé par des tokens issus du Figma MSDE. AdonisJS ne fournit aucun style. La page `/dev/design` présente le design system en local : consulte-la avant de créer un style, et ajoutes-y tout nouveau composant ou toute nouvelle variante. Pour un état qui dépend du contexte (utilisateur connecté, page active), passe-le en prop plutôt que de dépendre de la session.
+
+**Fichiers CSS**
+
+- `resources/css/public_pages.css` n'est chargé que sur les pages publiques (`resources/js/public_pages.js`), `resources/css/app.css` que sur l'application (`resources/js/app.js`). Le style d'un composant présent des deux côtés (navbar, boutons partagés…) va dans un fichier chargé par les deux, comme `navbar.css`.
+- Deux comportements de Bootstrap à connaître : `vstack` étire ses blocs pour remplir l'espace (préfère `d-flex flex-column` pour seulement empiler), et dans une `navbar` les menus déroulants ignorent `data-bs-offset` (décale-les avec `--bs-dropdown-spacer`).
 
 **Couleurs**
 
@@ -54,7 +60,7 @@ Le front repose sur **Bootstrap 5.3** (chargé par CDN dans `resources/views/par
 
 - **Vérifie les types** avec `npm run typecheck`.
 - **Lance le lint** avec `npm run lint` et `npx prettier --check .`.
-- **Lance les tests** avec `node ace test` (Docker démarré, `npx playwright install` exécuté une première fois). Si tu modifies un parcours couvert par `tests/browser/`, mets le test à jour.
+- **Lance les tests** avec `node ace test` (Docker démarré, `npx playwright install` exécuté une première fois). Si tu modifies un parcours couvert par `tests/browser/`, mets le test à jour. Dans ces tests, cible les éléments par leur rôle et leur libellé (`getByRole('button', { name: 'Déconnexion' })`), pas par une classe CSS qui peut changer avec le style.
 - **Vérifie le rendu dans un navigateur** pour tout changement visuel.
 - **Vérifie que la CI n'échoue pas** une fois la PR ouverte (`gh pr checks`), et corrige si besoin.
 
@@ -74,3 +80,4 @@ Ne contourne jamais le hook git (Husky) avec `--no-verify`.
 
 - Ne committe jamais le fichier `.env` ni aucun secret (tokens, mots de passe, clés).
 - Demande avant toute commande destructrice : `node ace db:wipe`, `node ace migration:reset`, `docker compose down -v`.
+- Ne désactive pas les protections de `config/shield.ts`. Par exemple, `X-Frame-Options: DENY` interdit d'afficher le site dans une iframe, y compris pour un aperçu.
