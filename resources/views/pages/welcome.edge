@@ -7,14 +7,17 @@
     @include('partials/public_bootstrap')
   </head>
 
-  <body>
+  <body class="relx-page-container">
     <header class="mx-0 mx-md-4 relx-bg-beige">
       <div class="row m-0 border border-bottom-0 border-dark d-none d-md-flex">
         <div class="col-12 d-flex justify-content-end gap-4 relx-header-links">
+          <a href="{{ content.about_us_url }}" target="_blank" rel="noopener noreferrer">
+            Qui sommes nous
+          </a>
+          <a href="mailto:{{ env.get('CONTACT_EMAIL') }}">Contactez nous</a>
           <a href="{{ content.msde_url }}" target="_blank" rel="noopener noreferrer">
             Le site msde
           </a>
-          <a href="mailto:{{ env.get('CONTACT_EMAIL') }}">Contactez nous</a>
         </div>
       </div>
       @!navbar({ isWelcomePage: true })
@@ -58,10 +61,7 @@
                 </div>
                 <div class="border-start border-dark d-flex flex-column">
                   <div class="p-4 flex-grow-1 d-flex flex-column justify-content-center">
-                    <img
-                      src="{{ asset('resources/images/book.svg') }}"
-                      alt="flèche pointant en haut à droite"
-                    />
+                    <img src="{{ asset('resources/images/book.svg') }}" alt="" />
                   </div>
                   <div class="relx-section-accroche-legende-part-y"></div>
                 </div>
@@ -245,7 +245,7 @@
                   rel="noopener noreferrer"
                   class="btn relx-cta relx-bg-white p-3 ps-4 d-inline-flex align-items-center gap-3"
                 >
-                  <p class="m-0 text-nowrap fs-5">Soutenez nous !</p>
+                  <p class="m-0 text-nowrap">Soutenez nous !</p>
                   <img
                     src="{{ asset('resources/images/cta_arrow.svg') }}"
                     alt=""

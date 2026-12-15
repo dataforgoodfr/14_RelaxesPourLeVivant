@@ -25,7 +25,10 @@
   >
     <span class="navbar-toggler-icon"></span>
   </button>
-  <div class="collapse navbar-collapse d-lg-flex flex-column flex-lg-row" id="mainNavbar">
+  <div
+    class="collapse navbar-collapse d-lg-flex flex-column flex-lg-row justify-content-lg-end"
+    id="mainNavbar"
+  >
     <ul class="navbar-nav gap-4 relx-navbar-account order-4 p-3 p-lg-3">
       @if(auth.user)
         {{-- burger menu behaviour on large screens deactivated for demo day --}}
@@ -87,7 +90,10 @@
       @end
     </ul>
     @if(!auth.user)
-      <ul class="navbar-nav me-auto gap-2 relx-navbar-about order-lg-1 p-3 pt-0 pt-lg-3">
+      {{-- On the welcome page, "Qui sommes nous" is in the top links bar from md screens --}}
+      <ul
+        class="navbar-nav me-auto gap-2 relx-navbar-about order-lg-1 p-3 pt-0 pt-lg-3 {{ isWelcomePage ? 'd-md-none' : '' }}"
+      >
         <li class="nav-item">
           @menuLink({
             route: content.about_us_url,

@@ -4,6 +4,12 @@
   --bs-secondary-rgb: var(--relx-text-neutral-secondary-rgb);
 }
 
+/* page container: 1400px max between the borders, plus the mx-md-4 margins (1.5rem) of header, main and footer */
+.relx-page-container {
+  max-width: calc(1400px + 2 * 1.5rem);
+  margin-inline: auto;
+}
+
 /* default body styles */
 body {
   font-family: 'Poppins', sans-serif;
@@ -64,11 +70,16 @@ a {
 .relx-cta {
   border-radius: 0;
   border-color: var(--relx-gray-900);
-  font-weight: 300;
-  font-size: clamp(1.25rem, 1.13rem + 0.49vw, 1.5rem);
+  font-weight: 500;
+  font-size: var(--bs-body-font-size);
   box-shadow: 0 4px var(--relx-custom-drop-shadow);
   --bs-btn-hover-border-color: var(--relx-default-black);
   color: var(--relx-cta-text);
+
+  & img {
+    width: 20px;
+    height: 20px;
+  }
 }
 
 .relx-sticker-title {
@@ -102,6 +113,8 @@ a {
   a {
     text-decoration: none;
     font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--msde-green);
   }
 }
 
@@ -112,6 +125,14 @@ a {
 
     & > p {
       color: var(--relx-green-dark);
+    }
+
+    & > .relx-text-display-light {
+      line-height: calc(28 / 24);
+    }
+
+    & > .relx-text-display {
+      line-height: calc(44 / 32);
     }
 
     @media (min-width: 992px) {
