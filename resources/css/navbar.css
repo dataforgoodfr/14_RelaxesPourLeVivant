@@ -4,15 +4,80 @@ nav {
 
   .relx-navbar-contribute {
     @media (min-width: 992px) {
+      align-self: center;
+      height: 58px;
       background-color: var(--relx-custom-beige);
       border: solid 1px var(--relx-default-black);
       border-right: none;
     }
   }
 
+  /* desktop user menu of a logged-in member: two actions side by side */
+  .relx-navbar-user-menu {
+    --bs-dropdown-min-width: 0;
+    /* 8px lower than Bootstrap's default spacing */
+    --bs-dropdown-spacer: calc(0.125rem + 8px);
+    border-radius: 0;
+    border-color: var(--relx-default-black);
+
+    &.show {
+      display: flex;
+    }
+
+    /* dotted separator: 4px dashes, 6px gaps (wider than a CSS dashed border) */
+    /* drawn on its own layer, above the hover background of the actions */
+    & > li + li {
+      position: relative;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0 auto 0 0;
+        z-index: 1;
+        width: 1px;
+        background-image: repeating-linear-gradient(
+          to bottom,
+          var(--relx-default-black) 0 4px,
+          transparent 4px 10px
+        );
+      }
+    }
+  }
+
+  .relx-navbar-user-action {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    height: 100%;
+    text-align: center;
+    padding: 24px 32px;
+    border: 0;
+    background-color: transparent;
+    color: var(--msde-black);
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--relx-custom-beige);
+      text-decoration: none;
+    }
+  }
+
   .relx-navbar-account {
     @media (min-width: 992px) {
       border-left: solid 1px var(--relx-default-black);
+    }
+  }
+
+  &.relx-navbar-cream {
+    background-color: var(--relx-custom-beige);
+
+    .relx-navbar-contribute {
+      @media (min-width: 992px) {
+        background-color: var(--relx-default-white);
+      }
     }
   }
 }
@@ -137,5 +202,243 @@ nav {
         background-color: transparent;
       }
     }
+  }
+}
+
+/*
+  Navbar layout: 80px high, logo, burger toggler, desktop separators
+*/
+.navbar {
+  min-height: 80px;
+
+  @media (min-width: 992px) {
+    height: 80px;
+  }
+
+  .relx-navbar-logo {
+    display: flex;
+    align-items: center;
+    min-height: 80px;
+    padding-block: 0;
+
+    & img {
+      height: calc(36px * 1.1);
+    }
+  }
+
+  .relx-navbar-toggler {
+    color: var(--relx-default-black);
+
+    /* burger when closed, cross when open: .collapsed for the mobile menu, aria-expanded for the user menu */
+    &.collapsed .relx-navbar-toggler-close,
+    &[aria-expanded='false'] .relx-navbar-toggler-close,
+    &[aria-expanded='true'] .relx-navbar-toggler-open {
+      display: none;
+    }
+  }
+
+  &[data-bs-theme='dark'] .relx-navbar-toggler {
+    color: var(--relx-default-white);
+  }
+
+  /* desktop blocks take the full navbar height, so their borders go from top to bottom */
+  @media (min-width: 992px) {
+    .navbar-collapse {
+      align-self: stretch;
+      align-items: stretch;
+    }
+
+    .navbar-nav {
+      align-items: center;
+      white-space: nowrap;
+    }
+  }
+
+  /* member menu buttons: full height, yellow background on the current section */
+  .relx-navbar-app > li {
+    @media (min-width: 992px) {
+      display: flex;
+      align-items: center;
+      align-self: stretch;
+      padding-inline: 1.5rem;
+      border-right: solid 1px var(--relx-default-black);
+
+      &:first-child {
+        border-left: solid 1px var(--relx-default-black);
+      }
+
+      &.active {
+        background-color: var(--relx-yellow-1);
+      }
+
+      .nav-link {
+        color: var(--msde-green);
+      }
+
+      /* analyses submenu: same top as the user menu (64px), 4px to the right */
+      .dropdown-menu {
+        top: 64px;
+        left: 4px;
+        margin-top: 0;
+        padding: 0;
+        border-radius: 0;
+        border-color: var(--relx-default-black);
+
+        /* drawn on its own layer, above the hover background of the items */
+        & > li + li {
+          position: relative;
+
+          &::before {
+            content: '';
+            position: absolute;
+            inset: 0 0 auto 0;
+            z-index: 1;
+            height: 1px;
+            background-image: repeating-linear-gradient(
+              to right,
+              var(--relx-default-black) 0 4px,
+              transparent 4px 10px
+            );
+          }
+        }
+
+        /* left padding: text aligned with "Analyses" (1.5rem), minus the 4px shift and the 1px border */
+        .dropdown-item {
+          padding: 16px 24px 16px calc(1.5rem - 5px);
+
+          &:hover,
+          &:focus-visible {
+            background-color: var(--relx-custom-beige);
+            text-decoration: none;
+          }
+        }
+      }
+    }
+  }
+
+  &[data-bs-theme='dark'] .relx-navbar-app > li:not(.active) .nav-link {
+    color: var(--relx-default-white);
+  }
+
+  .relx-navbar-account > li {
+    @media (min-width: 992px) {
+      display: flex;
+      align-items: center;
+      align-self: stretch;
+      padding-inline: 1.5rem;
+
+      & + li {
+        border-left: solid 1px var(--relx-default-black);
+      }
+    }
+  }
+
+  /* the whole light navbar turns cream while the mobile menu is open */
+  &[data-bs-theme='light']:has(.navbar-collapse.show, .navbar-collapse.collapsing) {
+    background-color: var(--relx-custom-beige);
+  }
+}
+
+/*
+  Mobile menu (below lg screens)
+*/
+.relx-navbar-mobile {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - 80px);
+  padding-top: 32px;
+  padding-bottom: 48px;
+  background-color: var(--relx-custom-beige);
+
+  &.relx-navbar-mobile-member {
+    border-top: solid 1px var(--relx-default-black);
+    padding-top: 88px;
+  }
+
+  & ul {
+    margin: 0;
+    padding-left: 1rem;
+  }
+
+  .relx-navbar-mobile-main {
+    gap: 30px;
+  }
+
+  .relx-navbar-mobile-analyses {
+    gap: 16px;
+    margin-top: 12px;
+    border-left: solid 1px var(--relx-default-black);
+  }
+
+  .relx-navbar-mobile-secondary {
+    gap: 10px;
+  }
+
+  .relx-navbar-mobile-cta + .relx-navbar-mobile-main {
+    margin-top: 36px;
+  }
+
+  .relx-navbar-mobile-main + .relx-navbar-mobile-cta {
+    margin-top: 112px;
+  }
+
+  .relx-navbar-mobile-main + .relx-navbar-mobile-secondary {
+    margin-top: 104px;
+  }
+
+  .relx-navbar-mobile-cta + .relx-navbar-mobile-secondary {
+    margin-top: 32px;
+  }
+
+  .relx-navbar-mobile-secondary + .relx-navbar-mobile-secondary {
+    margin-top: 32px;
+  }
+
+  .relx-navbar-mobile-link {
+    color: var(--msde-green);
+    text-decoration: none;
+  }
+
+  .relx-navbar-mobile-small-link {
+    color: var(--msde-black);
+    text-decoration: none;
+  }
+
+  & a:hover,
+  & button:hover {
+    text-decoration: underline;
+  }
+
+  .relx-navbar-mobile-cta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 64px;
+    padding-inline: 24px;
+    border-radius: 0;
+    border-color: var(--relx-gray-900);
+    box-shadow: 0 4px var(--relx-custom-drop-shadow);
+    color: var(--relx-cta-text);
+    font-weight: 500;
+
+    & img {
+      width: 24px;
+      height: 24px;
+    }
+
+    &:hover {
+      text-decoration: none;
+      border-color: var(--relx-default-black);
+    }
+  }
+
+  .relx-navbar-mobile-cta-yellow {
+    --bs-btn-hover-bg: var(--relx-yellow-base);
+    background-color: var(--relx-yellow-base);
+  }
+
+  .relx-navbar-mobile-cta-white {
+    --bs-btn-hover-bg: var(--relx-default-white);
+    background-color: var(--relx-default-white);
   }
 }
