@@ -42,17 +42,9 @@
                 <p class="m-0 relx-text-display mb-5">
                   Retrouvez toutes les ressources indispensables pour aider les militant·es en procès pour avoir défendu le vivant à se défendre.
                 </p>
-                <a
-                  href="{{ urlFor('sign-up') }}"
-                  class="btn relx-cta relx-bg-yellow p-3 p-lg-4 d-inline-flex align-items-center gap-3"
-                >
-                  <p class="m-0 text-nowrap">Demander un accès</p>
-                  <img
-                    src="{{ asset('resources/images/cta_arrow_bold.svg') }}"
-                    alt=""
-                    aria-hidden="true"
-                  />
-                </a>
+                @ctaButton({ href: urlFor('sign-up') })
+                  Demander un accès
+                @end
               </div>
               <div class="d-flex border-top border-dark">
                 <div class="relx-section-accroche-legende-part-x"></div>
@@ -152,16 +144,12 @@
             <p class="m-0 relx-serif-text fs-2 text-center mb-5">
               Cette base de données permet de lutter contre la répression judiciaire des militant⋅es et analyser la répression.
             </p>
-            <a
-              href="{{ urlFor('sign-up') }}"
-              class="btn relx-cta relx-bg-yellow p-3 p-lg-4 d-inline-flex align-items-center gap-3"
-            >
-              <p class="m-0 text-nowrap">Demander un accès</p>
-              <img src="{{ asset('resources/images/cta_arrow.svg') }}" alt="" aria-hidden="true" />
-            </a>
+            @ctaButton({ href: urlFor('sign-up') })
+              Demander un accès
+            @end
           </div>
         </div>
-        <div class="row m-0 border-top border-bottom border-dark px-3 py-5 p-lg-5">
+        <div class="row m-0 border-top border-bottom border-dark relx-section-acces-question">
           <p class="m-0 p-0 relx-serif-text">Vous vous demandez ce qu'est une équipe juridique ?</p>
         </div>
         <div class="row m-0  relx-section-acces-miniature-borders">
@@ -250,6 +238,13 @@
                   <p class="m-0 text-nowrap">Soutenez nous !</p>
                   <img
                     src="{{ asset('resources/images/cta_arrow.svg') }}"
+                    class="relx-cta-arrow"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  <img
+                    src="{{ asset('resources/images/cta_arrow_white.svg') }}"
+                    class="relx-cta-arrow-hover"
                     alt=""
                     aria-hidden="true"
                   />
