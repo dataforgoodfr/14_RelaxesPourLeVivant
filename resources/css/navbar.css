@@ -222,6 +222,7 @@ nav {
     padding-block: 0;
 
     & img {
+      width: auto;
       height: calc(36px * 1.1);
     }
   }
