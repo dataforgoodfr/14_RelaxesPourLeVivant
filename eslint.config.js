@@ -1,2 +1,5 @@
 import { configApp } from '@adonisjs/eslint-config'
-export default configApp()
+
+export default configApp({
+  ignores: ['.adonisjs/**', 'database/schema.ts'],
+})

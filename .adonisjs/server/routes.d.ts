@@ -7,18 +7,12 @@ export type ScannedRoutes = {
     'landing': { paramsTuple?: []; params?: {} }
     'contribution': { paramsTuple?: []; params?: {} }
     'audiences.search': { paramsTuple?: []; params?: {} }
-    'audiences.jugements': {
-      paramsTuple: [ParamValue, ParamValue]
-      params: { id: ParamValue; jugementId: ParamValue }
-    }
-    'audiences.show': { paramsTuple: [ParamValue]; params: { id: ParamValue } }
+    'audiences.jugements': { paramsTuple: [ParamValue,ParamValue]; params: {'id': ParamValue,'jugementId': ParamValue} }
+    'audiences.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'sign-up': { paramsTuple?: []; params?: {} }
     'auth.sign_in': { paramsTuple?: []; params?: {} }
-    'auth.show_reset_password': {
-      paramsTuple: [ParamValue, ParamValue]
-      params: { token: ParamValue; email: ParamValue }
-    }
-    'analyses.show': { paramsTuple: [ParamValue]; params: { id: ParamValue } }
+    'auth.show_reset_password': { paramsTuple: [ParamValue,ParamValue]; params: {'token': ParamValue,'email': ParamValue} }
+    'analyses.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'legal': { paramsTuple?: []; params?: {} }
     'terms_of_use': { paramsTuple?: []; params?: {} }
     'auth.signup': { paramsTuple?: []; params?: {} }
@@ -30,8 +24,8 @@ export type ScannedRoutes = {
     'admin.imports': { paramsTuple?: []; params?: {} }
     'admin.exports': { paramsTuple?: []; params?: {} }
     'webhooks.user': { paramsTuple?: []; params?: {} }
-    'imports.import': { paramsTuple: [ParamValue]; params: { table: ParamValue } }
-    'imports.export': { paramsTuple: [ParamValue]; params: { table: ParamValue } }
+    'imports.import': { paramsTuple: [ParamValue]; params: {'table': ParamValue} }
+    'imports.export': { paramsTuple: [ParamValue]; params: {'table': ParamValue} }
     'health_checks.live': { paramsTuple?: []; params?: {} }
     'health_checks.ready': { paramsTuple?: []; params?: {} }
   }
@@ -39,23 +33,17 @@ export type ScannedRoutes = {
     'landing': { paramsTuple?: []; params?: {} }
     'contribution': { paramsTuple?: []; params?: {} }
     'audiences.search': { paramsTuple?: []; params?: {} }
-    'audiences.jugements': {
-      paramsTuple: [ParamValue, ParamValue]
-      params: { id: ParamValue; jugementId: ParamValue }
-    }
-    'audiences.show': { paramsTuple: [ParamValue]; params: { id: ParamValue } }
+    'audiences.jugements': { paramsTuple: [ParamValue,ParamValue]; params: {'id': ParamValue,'jugementId': ParamValue} }
+    'audiences.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'sign-up': { paramsTuple?: []; params?: {} }
     'auth.sign_in': { paramsTuple?: []; params?: {} }
-    'auth.show_reset_password': {
-      paramsTuple: [ParamValue, ParamValue]
-      params: { token: ParamValue; email: ParamValue }
-    }
-    'analyses.show': { paramsTuple: [ParamValue]; params: { id: ParamValue } }
+    'auth.show_reset_password': { paramsTuple: [ParamValue,ParamValue]; params: {'token': ParamValue,'email': ParamValue} }
+    'analyses.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'legal': { paramsTuple?: []; params?: {} }
     'terms_of_use': { paramsTuple?: []; params?: {} }
     'admin.imports': { paramsTuple?: []; params?: {} }
     'admin.exports': { paramsTuple?: []; params?: {} }
-    'imports.export': { paramsTuple: [ParamValue]; params: { table: ParamValue } }
+    'imports.export': { paramsTuple: [ParamValue]; params: {'table': ParamValue} }
     'health_checks.live': { paramsTuple?: []; params?: {} }
     'health_checks.ready': { paramsTuple?: []; params?: {} }
   }
@@ -63,23 +51,17 @@ export type ScannedRoutes = {
     'landing': { paramsTuple?: []; params?: {} }
     'contribution': { paramsTuple?: []; params?: {} }
     'audiences.search': { paramsTuple?: []; params?: {} }
-    'audiences.jugements': {
-      paramsTuple: [ParamValue, ParamValue]
-      params: { id: ParamValue; jugementId: ParamValue }
-    }
-    'audiences.show': { paramsTuple: [ParamValue]; params: { id: ParamValue } }
+    'audiences.jugements': { paramsTuple: [ParamValue,ParamValue]; params: {'id': ParamValue,'jugementId': ParamValue} }
+    'audiences.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'sign-up': { paramsTuple?: []; params?: {} }
     'auth.sign_in': { paramsTuple?: []; params?: {} }
-    'auth.show_reset_password': {
-      paramsTuple: [ParamValue, ParamValue]
-      params: { token: ParamValue; email: ParamValue }
-    }
-    'analyses.show': { paramsTuple: [ParamValue]; params: { id: ParamValue } }
+    'auth.show_reset_password': { paramsTuple: [ParamValue,ParamValue]; params: {'token': ParamValue,'email': ParamValue} }
+    'analyses.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'legal': { paramsTuple?: []; params?: {} }
     'terms_of_use': { paramsTuple?: []; params?: {} }
     'admin.imports': { paramsTuple?: []; params?: {} }
     'admin.exports': { paramsTuple?: []; params?: {} }
-    'imports.export': { paramsTuple: [ParamValue]; params: { table: ParamValue } }
+    'imports.export': { paramsTuple: [ParamValue]; params: {'table': ParamValue} }
     'health_checks.live': { paramsTuple?: []; params?: {} }
     'health_checks.ready': { paramsTuple?: []; params?: {} }
   }
@@ -91,7 +73,7 @@ export type ScannedRoutes = {
     'auth.forgotten_password': { paramsTuple?: []; params?: {} }
     'auth.handle_reset_password': { paramsTuple?: []; params?: {} }
     'webhooks.user': { paramsTuple?: []; params?: {} }
-    'imports.import': { paramsTuple: [ParamValue]; params: { table: ParamValue } }
+    'imports.import': { paramsTuple: [ParamValue]; params: {'table': ParamValue} }
   }
 }
 declare module '@adonisjs/core/types/http' {
