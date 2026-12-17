@@ -8,48 +8,7 @@ import { BaseModel, column } from '@adonisjs/lucid/orm'
 import { DateTime } from 'luxon'
 
 export class AudienceSchema extends BaseModel {
-  static $columns = [
-    'appelDUneDesParties',
-    'chefsDePreventionCategorie',
-    'chefsDePreventionCategorieSearchable',
-    'chefsDePreventionCategorieTextSearchable',
-    'chefsDePreventionSousCategorie',
-    'commentaireMsde',
-    'dateDeDecision',
-    'dateDeLAudience',
-    'decisionPeinesInfractionsSubies',
-    'decisionPourLesInfractionsPrincipales',
-    'degreDeJuridiction',
-    'demandeDesPartiesCiviles',
-    'detailDesDommagesEtInterets',
-    'detailsDecisionInfractionsPrincipales',
-    'detailsDesPeinesPourLesInfractionsPrincipales',
-    'dommagesEtInterets',
-    'extraitDeLaDecision',
-    'fondementDeLaRelaxe',
-    'fondementDeLaRelaxeSearchable',
-    'id',
-    'inscriptionAuCasierJudiciaire',
-    'jugementOuArret',
-    'juridiction',
-    'motsCles',
-    'nombreDePrevenus',
-    'nomsDesPartiesCiviles',
-    'numeroDeChambre',
-    'partieDeLAppelIncident',
-    'partieDeLAppelPrincipal',
-    'plaidoirieDeLaDefense',
-    'publiee',
-    'recitDAudience',
-    'referenceDeLaDecision',
-    'referenceProcedure',
-    'requisitions',
-    'resumeDeLAudience',
-    'resumeDuJugementOuArret',
-    'scoreDeLaGravite',
-    'typeDePeinePourLesInfractionsPrincipales',
-    'villeDeLAudience',
-  ] as const
+  static $columns = ['appelDUneDesParties', 'chefsDePreventionCategorie', 'chefsDePreventionCategorieSearchable', 'chefsDePreventionCategorieTextSearchable', 'chefsDePreventionSousCategorie', 'commentaireMsde', 'dateDeDecision', 'dateDeLAudience', 'decisionPeinesInfractionsSubies', 'decisionPourLesInfractionsPrincipales', 'degreDeJuridiction', 'demandeDesPartiesCiviles', 'detailDesDommagesEtInterets', 'detailsDecisionInfractionsPrincipales', 'detailsDesPeinesPourLesInfractionsPrincipales', 'dommagesEtInterets', 'extraitDeLaDecision', 'fondementDeLaRelaxe', 'fondementDeLaRelaxeSearchable', 'id', 'inscriptionAuCasierJudiciaire', 'jugementOuArret', 'juridiction', 'motsCles', 'nombreDePrevenus', 'nomsDesPartiesCiviles', 'numeroDeChambre', 'partieDeLAppelIncident', 'partieDeLAppelPrincipal', 'plaidoirieDeLaDefense', 'publiee', 'recitDAudience', 'referenceDeLaDecision', 'referenceProcedure', 'requisitions', 'resumeDeLAudience', 'resumeDuJugementOuArret', 'scoreDeLaGravite', 'typeDePeinePourLesInfractionsPrincipales', 'villeDeLAudience'] as const
   $columns = AudienceSchema.$columns
   @column()
   declare appelDUneDesParties: boolean | null
@@ -178,20 +137,7 @@ export class PresseArticleSchema extends BaseModel {
 }
 
 export class ProcedureSchema extends BaseModel {
-  static $columns = [
-    'collectifDActionOuLutte',
-    'collectifDActionOuLutteSearchable',
-    'dateDesFaits',
-    'faitsConcis',
-    'faitsDetailles',
-    'faitsDetaillesSearchable',
-    'id',
-    'poursuites',
-    'publiee',
-    'referenceProcedure',
-    'titre',
-    'titreSearchable',
-  ] as const
+  static $columns = ['collectifDActionOuLutte', 'collectifDActionOuLutteSearchable', 'dateDesFaits', 'faitsConcis', 'faitsDetailles', 'faitsDetaillesSearchable', 'id', 'poursuites', 'publiee', 'referenceProcedure', 'titre', 'titreSearchable'] as const
   $columns = ProcedureSchema.$columns
   @column()
   declare collectifDActionOuLutte: string | null
@@ -246,17 +192,7 @@ export class RememberMeTokenSchema extends BaseModel {
 }
 
 export class UtilisateurSchema extends BaseModel {
-  static $columns = [
-    'approved',
-    'createdAt',
-    'email',
-    'id',
-    'motivation',
-    'password',
-    'passwordToken',
-    'passwordTokenCreatedAt',
-    'updatedAt',
-  ] as const
+  static $columns = ['approved', 'createdAt', 'email', 'id', 'motivation', 'password', 'passwordToken', 'passwordTokenCreatedAt', 'updatedAt'] as const
   $columns = UtilisateurSchema.$columns
   @column()
   declare approved: boolean
