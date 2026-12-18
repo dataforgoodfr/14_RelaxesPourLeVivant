@@ -7,28 +7,33 @@
     @include('partials/public_bootstrap')
   </head>
 
-  <body>
-    <header class="mx-0 mx-md-4 relx-bg-white">
+  <body class="relx-page-container">
+    <header class="mx-0 mx-md-4 relx-bg-white relx-full-bleed relx-full-bleed-top">
       <div class="row m-0 border border-bottom-0 border-dark d-none d-md-flex">
         <div class="col-12 d-flex justify-content-end gap-4 relx-header-links">
+          <a href="{{ content.about_us_url }}" target="_blank" rel="noopener noreferrer">
+            Qui sommes nous
+          </a>
+          <a href="mailto:{{ env.get('CONTACT_EMAIL') }}">Contactez nous</a>
           <a href="{{ content.msde_url }}" target="_blank" rel="noopener noreferrer">
             Le site msde
           </a>
-          <a href="mailto:{{ env.get('CONTACT_EMAIL') }}">Contactez nous</a>
         </div>
       </div>
-      @!navbar()
+      @!navbar({ isAboutInTopBar: true })
     </header>
 
     <main class="mx-md-4">
       <h1 class="visually-hidden">Bienvenue sur {{ env.get('APP_NAME') }}</h1>
 
-      <section class="relx-bg-white relx-default-section-first border border-dark border-top-0">
+      <section
+        class="relx-bg-white relx-default-section-first relx-contribution-section-hero relx-full-bleed border border-dark border-top-0"
+      >
         <div class="row m-0">
           <div class="col-12 d-flex flex-column align-items-center gap-3">
             <h2 class="relx-sticker-title my-2 d-flex flex-column align-items-center fs-1 mb-5">
-              <span class="relx-ro-2 py-2 px-3 mb-1">Contribuer à</span>
-              <span class="relx-ro-4 py-2 px-3">Relaxes pour le vivant</span>
+              <span class="relx-ro-2 mb-1">Contribuer à</span>
+              <span class="relx-ro-4">Relaxes pour le vivant</span>
             </h2>
 
             <p class="m-0 relx-text-display fw-bold text-center">
