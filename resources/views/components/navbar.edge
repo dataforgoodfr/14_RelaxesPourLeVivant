@@ -1,12 +1,13 @@
 @eval(await auth.check())
 {{-- navbarTheme: 'light' (default), 'cream' (pages with a cream hero, like welcome) or 'dark' --}}
+{{-- isAboutInTopBar: hide "Qui sommes nous" from md screens, when the page shows it in the top links bar --}}
 @let(navbarThemeClass = { dark: 'bg-accent', cream: 'relx-navbar-cream' }[navbarTheme] ?? '')
 @let(navbarBrandFileName = navbarTheme === 'dark' ? 'msde_brand_dark.svg' : 'msde_brand.svg')
 {{-- currentPath: replaces the page URL to pick the active menu button (design system previews) --}}
 @let(path = currentPath ?? request.url())
 
 <nav
-  class="navbar navbar-expand-lg {{ navbarThemeClass }} py-0 {{ isWelcomePage ? 'border border-dark' : '' }}"
+  class="navbar navbar-expand-lg {{ navbarThemeClass }} py-0 {{ auth.user ? '' : 'border border-dark' }}"
   data-bs-theme="{{ navbarTheme === 'dark' ? 'dark' : 'light' }}"
 >
   <a class="navbar-brand gelica-display relx-navbar-logo ms-3 ms-lg-5" href="/">
@@ -29,7 +30,10 @@
     @svg('ph:list', { width: 32, height: 32, class: 'relx-navbar-toggler-open' })
     @svg('ph:x', { width: 32, height: 32, class: 'relx-navbar-toggler-close' })
   </button>
-  <div class="collapse navbar-collapse d-lg-flex flex-column flex-lg-row" id="mainNavbar">
+  <div
+    class="collapse navbar-collapse d-lg-flex flex-column flex-lg-row justify-content-lg-end"
+    id="mainNavbar"
+  >
     {{-- Desktop menu: only from lg screens --}}
     <ul class="navbar-nav relx-navbar-account order-4 d-none d-lg-flex">
       @if(auth.user)
@@ -92,7 +96,10 @@
       @end
     </ul>
     @if(!auth.user)
-      <ul class="navbar-nav me-auto gap-2 relx-navbar-about order-lg-1 p-lg-3 d-none d-lg-flex">
+      {{-- On the welcome page, "Qui sommes nous" is in the top links bar from md screens --}}
+      <ul
+        class="navbar-nav me-auto gap-2 relx-navbar-about order-lg-1 p-lg-3 d-none {{ isWelcomePage || isAboutInTopBar ? '' : 'd-lg-flex' }}"
+      >
         <li class="nav-item">
           @menuLink({
             route: content.about_us_url,
@@ -243,7 +250,7 @@
               Aller sur msde-association.org
             @end
           </li>
-          <li>
+          <li class="{{ isWelcomePage || isAboutInTopBar ? 'd-md-none' : '' }}">
             @menuLink({
               route: content.about_us_url,
               isExternal: true,

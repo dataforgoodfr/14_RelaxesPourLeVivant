@@ -1,0 +1,31 @@
+{{--
+  Call-to-action button with the bold arrow. The slot is the button text.
+  Props:
+  - href
+  - size: 'lg' (default, 18px text) or 'sm' (16px text, less padding)
+  - color: 'yellow' (default) or 'white' (MSDE green background and white text on hover)
+  - isExternal: opens the link in a new tab
+--}}
+@let(isSmall = size === 'sm')
+@let(isWhite = color === 'white')
+<a
+  href="{{ href }}"
+  {{{ isExternal ? 'target="_blank" rel="noopener noreferrer"' : '' }}}
+  class="btn relx-cta {{ isSmall ? 'p-3 ps-4' : 'relx-cta-lg p-3 p-lg-4' }} {{ isWhite ? 'relx-bg-white relx-cta-white' : 'relx-bg-yellow' }} d-inline-flex align-items-center gap-3"
+>
+  <span class="text-nowrap">{{{ await $slots.main() }}}</span>
+  <img
+    src="{{ asset('resources/images/cta_arrow_bold.svg') }}"
+    class="relx-cta-arrow"
+    alt=""
+    aria-hidden="true"
+  />
+  @if(isWhite)
+    <img
+      src="{{ asset('resources/images/cta_arrow_bold_white.svg') }}"
+      class="relx-cta-arrow-hover"
+      alt=""
+      aria-hidden="true"
+    />
+  @end
+</a>

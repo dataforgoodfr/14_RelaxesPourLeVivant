@@ -4,6 +4,39 @@
   --bs-secondary-rgb: var(--relx-text-neutral-secondary-rgb);
 }
 
+/* page container: 1400px max between the borders, plus the mx-md-4 margins (1.5rem) of header, main and footer */
+.relx-page-container {
+  max-width: calc(1400px + 2 * 1.5rem);
+  margin-inline: auto;
+  overflow-x: clip;
+}
+
+/* extends the background (inherited from the element) and the bottom border of an element to the full width of the window */
+.relx-full-bleed {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    z-index: -1;
+    background-color: inherit;
+    border-bottom: 1px solid var(--relx-default-black);
+  }
+
+  /* the line starts inside the element's own border: move it down onto that border */
+  &.border::before {
+    bottom: calc(-1 * var(--bs-border-width));
+  }
+
+  &.relx-full-bleed-top::before {
+    border-top: 1px solid var(--relx-default-black);
+  }
+}
+
 /* default body styles */
 body {
   font-family: 'Poppins', sans-serif;
@@ -64,11 +97,43 @@ a {
 .relx-cta {
   border-radius: 0;
   border-color: var(--relx-gray-900);
-  font-weight: 300;
-  font-size: clamp(1.25rem, 1.13rem + 0.49vw, 1.5rem);
+  font-weight: 500;
+  font-size: var(--bs-btn-font-size);
   box-shadow: 0 4px var(--relx-custom-drop-shadow);
   --bs-btn-hover-border-color: var(--relx-default-black);
   color: var(--relx-cta-text);
+
+  & img {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.relx-cta-lg {
+  --bs-btn-font-size: 1.125rem;
+}
+
+.relx-cta-white {
+  color: var(--relx-green-dark);
+
+  .relx-cta-arrow-hover {
+    display: none;
+  }
+
+  &:hover,
+  &:focus-visible,
+  &:active {
+    background-color: var(--msde-green);
+    color: var(--relx-default-white);
+
+    .relx-cta-arrow {
+      display: none;
+    }
+
+    .relx-cta-arrow-hover {
+      display: block;
+    }
+  }
 }
 
 .relx-sticker-title {
@@ -102,6 +167,12 @@ a {
   a {
     text-decoration: none;
     font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--msde-green);
+
+    &:hover {
+      text-decoration: underline;
+    }
   }
 }
 
@@ -112,6 +183,15 @@ a {
 
     & > p {
       color: var(--relx-green-dark);
+      max-width: 500px;
+    }
+
+    & > .relx-text-display-light {
+      line-height: calc(28 / 24);
+    }
+
+    & > .relx-text-display {
+      line-height: calc(44 / 32);
     }
 
     @media (min-width: 992px) {
@@ -157,11 +237,16 @@ a {
 }
 
 /* Figma template section named: "Pourquoi" */
+/* mobile bottom padding: the space under the last caption matches the space under "Que contient" */
 .relx-section-pourquoi {
-  padding: 56px 16px 80px 16px;
+  padding: 56px 16px 160px 16px;
 
   .relx-section-pourquoi-text {
     max-width: 500px;
+  }
+
+  .relx-screenshot figcaption span {
+    background-color: var(--relx-green-700);
   }
 
   @media (min-width: 992px) {
@@ -185,7 +270,7 @@ a {
 
     @media (min-width: 768px) {
       padding: 120px;
-      padding-right: 180px;
+      padding-right: 156px;
       border-bottom: none;
       border-right: solid 1px var(--relx-default-black);
     }
@@ -194,6 +279,10 @@ a {
     object-fit: cover;
     min-height: 100%;
     min-width: 100%;
+
+    @media (max-width: 767.98px) {
+      max-height: 160px;
+    }
   }
 }
 
@@ -202,7 +291,29 @@ a {
   padding-top: 120px;
 
   p {
-    max-width: 800px;
+    max-width: 760px;
+  }
+
+  .relx-sticker-title span {
+    padding: 14px 22px;
+  }
+
+  .relx-section-acces-lead {
+    max-width: 500px;
+    line-height: calc(40 / 32);
+  }
+
+  .relx-section-acces-intro {
+    max-width: 600px;
+    line-height: calc(40 / 32);
+  }
+
+  .relx-section-acces-question {
+    padding: 40px 16px;
+
+    @media (min-width: 992px) {
+      padding: 40px;
+    }
   }
 
   .relx-section-acces-miniature-borders {
@@ -259,8 +370,7 @@ a {
     max-width: 520px;
   }
 
-  a.relx-contribution,
-  .relx-cta {
+  a.relx-contribution {
     color: var(--relx-green-dark);
   }
 
@@ -275,7 +385,11 @@ footer {
 
   a {
     color: var(--relx-default-black);
-    text-decoration: underline;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
   }
 
   @media (min-width: 768px) {
@@ -299,6 +413,19 @@ footer {
 
   @media (max-width: 992px) {
     padding: 40px 16px;
+  }
+}
+
+/*
+  page contribution - hero
+*/
+.relx-contribution-section-hero {
+  p {
+    line-height: calc(40 / 32);
+  }
+
+  .relx-sticker-title span {
+    padding: 14px 22px;
   }
 }
 
