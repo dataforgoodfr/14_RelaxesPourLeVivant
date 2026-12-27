@@ -108,7 +108,7 @@ Si vous utiliser **Podman** vous aurez besoin de configurer [testcontainer](http
 
 ```
 # TESTCONTAINERS PODMAN CONFIG
-DOCKER_HOST={resultat_de_la_commande_podman}
+DOCKER_HOST=unix://{resultat_de_la_commande_podman}
 TESTCONTAINERS_RYUK_DISABLED=true
 TESTCONTAINERS_RYUK_PRIVILEGED=true
 ```

@@ -9,9 +9,7 @@ import type { DateTime } from 'luxon'
  * - audience à venir (type: 'audience_a_venir', date: undefined)
  */
 export type TimelineItem =
-  | TimelineDateDesFaitsItem
-  | TimelineAudienceItem
-  | TimelineAudienceAVenirItem
+  TimelineDateDesFaitsItem | TimelineAudienceItem | TimelineAudienceAVenirItem
 
 type BaseAudienceItem = {
   id: number
