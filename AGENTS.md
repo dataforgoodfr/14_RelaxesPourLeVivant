@@ -67,6 +67,7 @@ Ne contourne jamais le hook git (Husky) avec `--no-verify`.
 ## Git et pull requests
 
 - Ne pousse jamais directement sur `main` : passe par une branche et une pull request.
+- Mets une branche à jour avec `git rebase origin/main`, puis pousse avec `--force-with-lease`. Si on te demande un commit de merge de `main` dans la branche, alerte avant de le faire : ce n'est pas la convention du projet.
 - Messages de commit et titres de PR au format [Conventional Commits](https://www.conventionalcommits.org/fr/), en anglais, comme l'historique : `feat: …`, `fix: …`, `chore: …`, `docs: …`, avec une portée optionnelle (`feat(audience): …`).
 - Description de PR en français : ce qui change, pourquoi, comment le tester. Lie l'issue avec `Closes #numéro`.
 
